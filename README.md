@@ -1,38 +1,38 @@
-# VPN UC3M TUI
+# UC3M VPN TUI
 
-Comandos de terminal para conectar y desconectar de la VPN de la UC3M mediante el portal GlobalProtect `myvpn.uc3m.es`.
+Terminal commands for connecting to and disconnecting from the UC3M VPN through the GlobalProtect portal `myvpn.uc3m.es`.
 
-El cliente utilizado es `gpclient` (paquete Arch Linux `globalprotect-openconnect`). La autenticación SAML se completa en el navegador predeterminado; las credenciales no se guardan en este repositorio ni se pasan como argumentos.
+The client is `gpclient` (provided by the Arch Linux package `globalprotect-openconnect`). SAML authentication is completed in the default browser; credentials are not stored in this repository or passed as command-line arguments.
 
-## Requisitos
+## Requirements
 
 - Arch Linux
 - `globalprotect-openconnect`
 - `sudo`
-- Navegador predeterminado configurado
+- A configured default browser
 
-Instala el cliente en Arch Linux:
+Install the client on Arch Linux:
 
 ```sh
 sudo pacman -S globalprotect-openconnect
 ```
 
-## Instalar los comandos
+## Install the commands
 
-Desde este directorio:
+From this directory:
 
 ```sh
 install -Dm755 bin/vpn-uni-on "$HOME/.local/bin/vpn-uni-on"
 install -Dm755 bin/vpn-uni-off "$HOME/.local/bin/vpn-uni-off"
 ```
 
-Comprueba que `$HOME/.local/bin` está en `PATH`.
+Make sure `$HOME/.local/bin` is in your `PATH`.
 
-## Uso
+## Usage
 
 ```sh
 vpn-uni-on
 vpn-uni-off
 ```
 
-`vpn-uni-on` solicita privilegios para crear el túnel y abre el flujo de autenticación en el navegador. El registro temporal se guarda con permisos privados en el directorio de sesión (`$XDG_RUNTIME_DIR`) y `vpn-uni-off` lo elimina al desconectar.
+`vpn-uni-on` requests administrator privileges to create the tunnel and opens the authentication flow in the browser. The temporary log is stored with private permissions in the session runtime directory (`$XDG_RUNTIME_DIR`); `vpn-uni-off` removes it when disconnecting.
