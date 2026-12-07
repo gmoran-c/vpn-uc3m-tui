@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+
+if [ ! -t 0 ]; then
+    echo "Ejecuta vpn-uni-on desde una terminal para completar la autenticación." >&2
+    exit 1
+fi
+
+runtime_dir=${XDG_RUNTIME_DIR:-}
+if [ -z "$runtime_dir" ]; then
+    runtime_dir="/run/user/$(id -u)"
+fi
+
+if [ ! -d "$runtime_dir" ] || [ ! -w "$runtime_dir" ]; then
+    echo "No se puede escribir en el directorio temporal de sesión: $runtime_dir" >&2
+    exit 1
+fi
+
+log_file=$runtime_dir/gpclient.log
+umask 077
+sudo install -o root -g root -m 600 /dev/null "$log_file"
+
+if sudo gpclient connect --browser=default --background --log-file="$log_file" myvpn.uc3m.es; then
+    exit 0
+else
+    status=$?
+    rm -f "$log_file"
+    exit "$status"
+fi

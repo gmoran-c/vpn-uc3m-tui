@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+if [ ! -t 0 ]; then
+    echo "Ejecuta vpn-uni-off desde una terminal." >&2
+    exit 1
+fi
+
+sudo gpclient disconnect --wait 10
+
+runtime_dir=${XDG_RUNTIME_DIR:-}
+if [ -z "$runtime_dir" ]; then
+    runtime_dir="/run/user/$(id -u)"
+fi
+
+rm -f "$runtime_dir/gpclient.log"
